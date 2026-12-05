@@ -15,8 +15,8 @@ todos:
     content: "M3 (done): One result card. A live link showed high risk, VirusTotal counts, an explanation, and safe next steps."
     status: completed
   - id: m4
-    content: "M4: One screenshot upload. Gemini reads the image and the same result card shows risk, evidence, explanation, and safe next steps."
-    status: in_progress
+    content: "M4 (done): One screenshot upload. A live PayPal screenshot returned high risk, the picture, an explanation, and a next step not to click."
+    status: completed
   - id: m5
     content: "M5: Only if the core English demo is early. Muzammal adds Supabase scan history and Urdu responses. Hasnain builds the history UI."
     status: pending

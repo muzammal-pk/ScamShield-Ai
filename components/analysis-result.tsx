@@ -39,7 +39,7 @@ export function AnalysisResult({ scan }: { scan: ScanResult }) {
     <section
       id="scan-result"
       aria-labelledby="scan-result-title"
-      className="flex flex-col gap-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
+      className="flex flex-col gap-5 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
     >
       <h2 id="scan-result-title" className="text-lg font-semibold">
         Result
@@ -47,7 +47,7 @@ export function AnalysisResult({ scan }: { scan: ScanResult }) {
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-medium">Risk</h3>
         <p
-          className={`w-fit rounded-full border px-3 py-1 text-sm font-medium ${RISK_STYLE[analysis.riskLevel]}`}
+          className={`w-fit rounded-full border px-4 py-1.5 text-base font-medium ${RISK_STYLE[analysis.riskLevel]}`}
         >
           {RISK_LABEL[analysis.riskLevel]}
         </p>
