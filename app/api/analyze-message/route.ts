@@ -1,4 +1,5 @@
-import { AnalysisError, analyzeMessage } from "@/lib/gemini-message";
+import { AnalysisError } from "@/lib/analysis-error";
+import { analyzeMessage } from "@/lib/gemini-message";
 import { readMessage } from "@/lib/message-analysis";
 
 export async function POST(request: Request) {

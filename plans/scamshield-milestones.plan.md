@@ -6,11 +6,11 @@ todos:
     content: "M0 (done): README, .gitignore, and this milestone plan on main. No Next.js scaffold, no API routes, no UI, no API keys."
     status: completed
   - id: m1
-    content: "M1: Muzammal wires the Gemini 2.5 Flash API (risk level, why, next steps) and proves a live result. Hasnain builds a rough message screen he can style. The route and rough screen are in progress; the live Gemini proof still needs GEMINI_API_KEY in .env.local."
-    status: in_progress
+    content: "M1 (done): Gemini 2.5 Flash message analyzer. A suspicious message returned high risk and an ordinary message returned low risk."
+    status: completed
   - id: m2
-    content: "M2: Muzammal wires VirusTotal v3 plus a Gemini explanation. Hasnain builds the URL form and styles it."
-    status: pending
+    content: "M2: Muzammal wires VirusTotal v3 plus a Gemini explanation. Hasnain builds the URL form and styles it. Prove one live VirusTotal report and one Gemini explanation for the same link."
+    status: in_progress
   - id: m3
     content: "M3: Hasnain builds the results UI (risk, evidence, explanation, safe next steps) if M1 and M2 do not already show those clearly. Muzammal keeps the risk payload stable."
     status: pending
