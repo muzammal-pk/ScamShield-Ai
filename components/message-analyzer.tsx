@@ -7,12 +7,15 @@ import {
   isMessageAnalysis,
   type MessageAnalysis,
 } from "@/lib/message-analysis";
+import type { ReplyLanguage } from "@/lib/reply-language";
 
 export function MessageAnalyzer({
+  language,
   clearSignal,
   onStart,
   onChecked,
 }: {
+  language: ReplyLanguage;
   clearSignal: number;
   onStart: () => void;
   onChecked: (message: string, analysis: MessageAnalysis) => void;
@@ -20,7 +23,7 @@ export function MessageAnalyzer({
   const [message, setMessage] = useState("");
   const { error, pending, onSubmit } = useCheckSubmit({
     path: "/api/analyze-message",
-    body: { message },
+    body: { message, language },
     failed: "The message check failed.",
     unreachable: "Could not reach the analyzer.",
     unexpected: "The analyzer returned an unexpected result.",
