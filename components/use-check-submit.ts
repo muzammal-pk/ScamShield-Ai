@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { postJson } from "@/lib/post-json";
+import { postForm, postJson } from "@/lib/post-json";
 
 export function useCheckSubmit<T>(options: {
   path: string;
-  body: unknown;
+  body?: unknown;
+  formData?: () => FormData;
   failed: string;
   unreachable: string;
   unexpected: string;
@@ -36,10 +37,13 @@ export function useCheckSubmit<T>(options: {
     setResult(null);
 
     try {
-      const posted = await postJson(options.path, options.body, {
+      const messages = {
         failed: options.failed,
         unreachable: options.unreachable,
-      });
+      };
+      const posted = options.formData
+        ? await postForm(options.path, options.formData(), messages)
+        : await postJson(options.path, options.body, messages);
       if ("error" in posted) {
         setError(posted.error);
         return;

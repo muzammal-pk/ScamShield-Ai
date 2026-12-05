@@ -65,7 +65,7 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 ## M3 — Results page
 
-**Goal.** Message and URL results share one result card: risk, evidence, explanation, and safe next steps.
+**Goal.** Message and URL results share one result card: risk, evidence, explanation, and safe next steps. This milestone is done. One live link showed high risk, VirusTotal counts, an explanation, and safe next steps.
 
 **Who.**
 
@@ -81,7 +81,7 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 ## M4 — Screenshot analyzer
 
-**Goal.** Only if M1–M3 work. A judge uploads or pastes one scam screenshot and gets the same kind of result as a pasted message.
+**Goal.** A judge uploads one scam screenshot and gets the same result card as a pasted message. Gemini reads the image. VirusTotal is not called.
 
 **Who.**
 
