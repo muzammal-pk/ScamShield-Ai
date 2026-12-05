@@ -2,63 +2,19 @@
 
 import { useState } from "react";
 import { AnalysisResult } from "@/components/analysis-result";
-import type { MessageAnalysis } from "@/lib/message-analysis";
-
-function isAnalysis(value: unknown): value is MessageAnalysis {
-  if (value === null || typeof value !== "object") {
-    return false;
-  }
-  const result = value as MessageAnalysis;
-  return (
-    (result.riskLevel === "low" ||
-      result.riskLevel === "medium" ||
-      result.riskLevel === "high") &&
-    typeof result.why === "string" &&
-    Array.isArray(result.nextSteps)
-  );
-}
+import { useCheckSubmit } from "@/components/use-check-submit";
+import { isMessageAnalysis } from "@/lib/message-analysis";
 
 export function MessageAnalyzer() {
   const [message, setMessage] = useState("");
-  const [result, setResult] = useState<MessageAnalysis | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState(false);
-
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPending(true);
-    setError(null);
-    setResult(null);
-
-    try {
-      const response = await fetch("/api/analyze-message", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
-      });
-      const data: unknown = await response.json();
-      if (!response.ok) {
-        const messageText =
-          data !== null &&
-          typeof data === "object" &&
-          "error" in data &&
-          typeof data.error === "string"
-            ? data.error
-            : "The message check failed.";
-        setError(messageText);
-        return;
-      }
-      if (!isAnalysis(data)) {
-        setError("The analyzer returned an unexpected result.");
-        return;
-      }
-      setResult(data);
-    } catch {
-      setError("Could not reach the analyzer.");
-    } finally {
-      setPending(false);
-    }
-  }
+  const { result, error, pending, onSubmit } = useCheckSubmit({
+    path: "/api/analyze-message",
+    body: { message },
+    failed: "The message check failed.",
+    unreachable: "Could not reach the analyzer.",
+    unexpected: "The analyzer returned an unexpected result.",
+    accept: isMessageAnalysis,
+  });
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4">

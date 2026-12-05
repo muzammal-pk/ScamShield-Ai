@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { AnalysisResult } from "@/components/analysis-result";
-import type { MessageAnalysis } from "@/lib/message-analysis";
+import { useCheckSubmit } from "@/components/use-check-submit";
+import { isMessageAnalysis, type MessageAnalysis } from "@/lib/message-analysis";
 import type { UrlReputation } from "@/lib/url-check";
 
 type UrlResult = MessageAnalysis & {
@@ -11,63 +12,27 @@ type UrlResult = MessageAnalysis & {
 };
 
 function isUrlResult(value: unknown): value is UrlResult {
-  if (value === null || typeof value !== "object") {
+  if (!isMessageAnalysis(value)) {
     return false;
   }
-  const result = value as UrlResult;
+  const record = value as UrlResult;
   return (
-    typeof result.url === "string" &&
-    (result.riskLevel === "low" ||
-      result.riskLevel === "medium" ||
-      result.riskLevel === "high") &&
-    typeof result.why === "string" &&
-    Array.isArray(result.nextSteps) &&
-    result.evidence !== null &&
-    typeof result.evidence === "object"
+    typeof record.url === "string" &&
+    record.evidence !== null &&
+    typeof record.evidence === "object"
   );
 }
 
 export function UrlScanner() {
   const [url, setUrl] = useState("");
-  const [result, setResult] = useState<UrlResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState(false);
-
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPending(true);
-    setError(null);
-    setResult(null);
-
-    try {
-      const response = await fetch("/api/analyze-url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
-      });
-      const data: unknown = await response.json();
-      if (!response.ok) {
-        const messageText =
-          data !== null &&
-          typeof data === "object" &&
-          "error" in data &&
-          typeof data.error === "string"
-            ? data.error
-            : "The link check failed.";
-        setError(messageText);
-        return;
-      }
-      if (!isUrlResult(data)) {
-        setError("The link check returned an unexpected result.");
-        return;
-      }
-      setResult(data);
-    } catch {
-      setError("Could not reach the link check.");
-    } finally {
-      setPending(false);
-    }
-  }
+  const { result, error, pending, onSubmit } = useCheckSubmit({
+    path: "/api/analyze-url",
+    body: { url },
+    failed: "The link check failed.",
+    unreachable: "Could not reach the link check.",
+    unexpected: "The link check returned an unexpected result.",
+    accept: isUrlResult,
+  });
 
   const evidence = result?.evidence;
 

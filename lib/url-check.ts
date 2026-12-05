@@ -43,6 +43,13 @@ async function virustotal(
   return response;
 }
 
+function attributesFrom(body: unknown): unknown {
+  if (body === null || typeof body !== "object") {
+    return undefined;
+  }
+  return (body as { data?: { attributes?: unknown } }).data?.attributes;
+}
+
 function reportFromAttributes(
   attributes: unknown,
   pending: boolean,
@@ -77,12 +84,10 @@ export async function lookupUrl(url: string): Promise<UrlReputation> {
 
   const report = await virustotal(`/urls/${urlId(url)}`, apiKey);
   if (report.ok) {
-    const body: unknown = await report.json();
-    const attributes =
-      body !== null && typeof body === "object"
-        ? (body as { data?: { attributes?: unknown } }).data?.attributes
-        : undefined;
-    const parsed = reportFromAttributes(attributes, false);
+    const parsed = reportFromAttributes(
+      attributesFrom(await report.json()),
+      false,
+    );
     if (parsed) {
       return parsed;
     }
@@ -120,12 +125,9 @@ export async function lookupUrl(url: string): Promise<UrlReputation> {
     if (!analysis.ok) {
       continue;
     }
-    const body: unknown = await analysis.json();
-    const attributes =
-      body !== null && typeof body === "object"
-        ? (body as { data?: { attributes?: { status?: unknown } } }).data
-            ?.attributes
-        : undefined;
+    const attributes = attributesFrom(await analysis.json()) as
+      | { status?: unknown }
+      | undefined;
     const status =
       attributes !== null &&
       typeof attributes === "object" &&

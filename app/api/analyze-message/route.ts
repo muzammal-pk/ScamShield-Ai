@@ -1,4 +1,4 @@
-import { AnalysisError } from "@/lib/analysis-error";
+import { analysisFailureResponse } from "@/lib/analysis-error";
 import { analyzeMessage } from "@/lib/gemini-message";
 import { readMessage } from "@/lib/message-analysis";
 
@@ -22,13 +22,10 @@ export async function POST(request: Request) {
     const analysis = await analyzeMessage(input.message);
     return Response.json(analysis);
   } catch (error) {
-    if (error instanceof AnalysisError) {
-      return Response.json({ error: error.message }, { status: error.status });
-    }
-    console.error("analyze-message failed");
-    return Response.json(
-      { error: "The message check failed. Try again." },
-      { status: 502 },
+    return analysisFailureResponse(
+      error,
+      "analyze-message failed",
+      "The message check failed. Try again.",
     );
   }
 }

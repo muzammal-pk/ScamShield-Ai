@@ -1,4 +1,4 @@
-import { AnalysisError } from "@/lib/analysis-error";
+import { analysisFailureResponse } from "@/lib/analysis-error";
 import { explainUrlReputation } from "@/lib/gemini-message";
 import { lookupUrl, readUrl } from "@/lib/url-check";
 
@@ -27,13 +27,10 @@ export async function POST(request: Request) {
       ...analysis,
     });
   } catch (error) {
-    if (error instanceof AnalysisError) {
-      return Response.json({ error: error.message }, { status: error.status });
-    }
-    console.error("analyze-url failed");
-    return Response.json(
-      { error: "The link check failed. Try again." },
-      { status: 502 },
+    return analysisFailureResponse(
+      error,
+      "analyze-url failed",
+      "The link check failed. Try again.",
     );
   }
 }
