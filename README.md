@@ -50,9 +50,10 @@ npm run dev
 
 Put `GEMINI_API_KEY` and `VIRUSTOTAL_API_KEY` in `.env.local`, then restart the dev server.
 
-- Paste a message or one link.
+- Paste a message, one link, or one screenshot.
 - The result card shows the risk, the evidence, the explanation, and safe next steps.
 - The link check uses VirusTotal and does not open the link.
+- The screenshot check sends that one image to Gemini. It does not run VirusTotal.
 
 ## Secrets
 

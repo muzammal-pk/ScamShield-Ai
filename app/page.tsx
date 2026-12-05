@@ -9,9 +9,9 @@ export default function Home() {
           Detect the threat. Understand the risk. Stay protected.
         </p>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          Paste a message or check one link. The result shows the risk, the
-          evidence, the explanation, and safe next steps. The link check does
-          not open the link.
+          Paste a message, check one link, or add one screenshot. The result
+          shows the risk, the evidence, the explanation, and safe next steps.
+          The link check does not open the link.
         </p>
       </header>
       <ScanDesk />

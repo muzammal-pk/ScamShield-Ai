@@ -24,6 +24,12 @@ export type ScanResult =
       url: string;
       evidence: UrlReputation;
       analysis: MessageAnalysis;
+    }
+  | {
+      kind: "screenshot";
+      name: string;
+      previewUrl: string;
+      analysis: MessageAnalysis;
     };
 
 export function AnalysisResult({ scan }: { scan: ScanResult }) {
@@ -52,7 +58,8 @@ export function AnalysisResult({ scan }: { scan: ScanResult }) {
           <p className="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-lg bg-zinc-50 px-3 py-2 text-sm leading-6 text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
             {scan.message}
           </p>
-        ) : (
+        ) : null}
+        {scan.kind === "link" ? (
           <div className="flex flex-col gap-2 text-sm leading-6 text-zinc-800 dark:text-zinc-200">
             <p className="break-all">{scan.url}</p>
             <p>
@@ -62,7 +69,20 @@ export function AnalysisResult({ scan }: { scan: ScanResult }) {
               {scan.evidence.pending ? " This scan is still running." : ""}
             </p>
           </div>
-        )}
+        ) : null}
+        {scan.kind === "screenshot" ? (
+          <div className="flex flex-col gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={scan.previewUrl}
+              alt="Uploaded screenshot"
+              className="max-h-48 w-auto max-w-full rounded-lg"
+            />
+            <p className="text-sm text-zinc-700 dark:text-zinc-300">
+              {scan.name}
+            </p>
+          </div>
+        ) : null}
       </div>
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-medium">Explanation</h3>

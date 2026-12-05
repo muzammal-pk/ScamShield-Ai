@@ -6,6 +6,7 @@ import {
   type ScanResult,
 } from "@/components/analysis-result";
 import { MessageAnalyzer } from "@/components/message-analyzer";
+import { ScreenshotAnalyzer } from "@/components/screenshot-analyzer";
 import { UrlScanner } from "@/components/url-scanner";
 import type { MessageAnalysis } from "@/lib/message-analysis";
 import type { UrlReputation } from "@/lib/url-input";
@@ -14,13 +15,22 @@ export function ScanDesk() {
   const [scan, setScan] = useState<ScanResult | null>(null);
   const [clearSignal, setClearSignal] = useState(0);
 
+  function replaceScan(next: ScanResult | null) {
+    setScan((current) => {
+      if (current?.kind === "screenshot") {
+        URL.revokeObjectURL(current.previewUrl);
+      }
+      return next;
+    });
+  }
+
   function clearScan() {
-    setScan(null);
+    replaceScan(null);
     setClearSignal((current) => current + 1);
   }
 
   function showMessage(message: string, analysis: MessageAnalysis) {
-    setScan({ kind: "message", message, analysis });
+    replaceScan({ kind: "message", message, analysis });
   }
 
   function showLink(
@@ -28,7 +38,15 @@ export function ScanDesk() {
     evidence: UrlReputation,
     analysis: MessageAnalysis,
   ) {
-    setScan({ kind: "link", url, evidence, analysis });
+    replaceScan({ kind: "link", url, evidence, analysis });
+  }
+
+  function showScreenshot(
+    name: string,
+    previewUrl: string,
+    analysis: MessageAnalysis,
+  ) {
+    replaceScan({ kind: "screenshot", name, previewUrl, analysis });
   }
 
   return (
@@ -42,6 +60,11 @@ export function ScanDesk() {
         clearSignal={clearSignal}
         onStart={clearScan}
         onChecked={showLink}
+      />
+      <ScreenshotAnalyzer
+        clearSignal={clearSignal}
+        onStart={clearScan}
+        onChecked={showScreenshot}
       />
       {scan ? <AnalysisResult scan={scan} /> : null}
     </div>

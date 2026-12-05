@@ -12,11 +12,11 @@ todos:
     content: "M2 (done): VirusTotal v3 plus a Gemini explanation. One live link returned engine counts and an explanation."
     status: completed
   - id: m3
-    content: "M3 (done): One result card for a message scan and a link scan shows risk, evidence, explanation, and safe next steps. API payloads are unchanged."
+    content: "M3 (done): One result card. A live link showed high risk, VirusTotal counts, an explanation, and safe next steps."
     status: completed
   - id: m4
-    content: "M4: Only if M1–M3 work. Muzammal wires gemini-2.5-flash vision. Hasnain builds the screenshot upload UI."
-    status: pending
+    content: "M4: One screenshot upload. Gemini reads the image and the same result card shows risk, evidence, explanation, and safe next steps."
+    status: in_progress
   - id: m5
     content: "M5: Only if the core English demo is early. Muzammal adds Supabase scan history and Urdu responses. Hasnain builds the history UI."
     status: pending
