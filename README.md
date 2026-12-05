@@ -4,7 +4,13 @@
 
 Explainable multimodal scam and phishing demo for an MLH hackathon. Judges try it live.
 
-Hasnain Asif and Muzammal Ali are building this together. Finish one milestone, demo it, then start the next. The full order is in [MILESTONES.md](MILESTONES.md).
+Hasnain Asif and Muzammal Ali are building this together. Finish one milestone, demo it, then start the next.
+
+## Docs
+
+- [MILESTONES.md](MILESTONES.md) — milestone-by-milestone build plan
+- [plans/scamshield-milestones.plan.md](plans/scamshield-milestones.plan.md) — the same plan with task status
+- [docs/project-context.md](docs/project-context.md) — decisions and today's build order
 
 ## Team
 
