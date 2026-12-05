@@ -1,19 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { AnalysisResult } from "@/components/analysis-result";
 import { useCheckSubmit } from "@/components/use-check-submit";
-import { isMessageAnalysis } from "@/lib/message-analysis";
+import {
+  isMessageAnalysis,
+  type MessageAnalysis,
+} from "@/lib/message-analysis";
 
-export function MessageAnalyzer() {
+export function MessageAnalyzer({
+  clearSignal,
+  onStart,
+  onChecked,
+}: {
+  clearSignal: number;
+  onStart: () => void;
+  onChecked: (message: string, analysis: MessageAnalysis) => void;
+}) {
   const [message, setMessage] = useState("");
-  const { result, error, pending, onSubmit } = useCheckSubmit({
+  const { error, pending, onSubmit } = useCheckSubmit({
     path: "/api/analyze-message",
     body: { message },
     failed: "The message check failed.",
     unreachable: "Could not reach the analyzer.",
     unexpected: "The analyzer returned an unexpected result.",
     accept: isMessageAnalysis,
+    clearSignal,
+    onStart,
+    onAccepted: (analysis) => onChecked(message.trim(), analysis),
   });
 
   return (
@@ -46,7 +59,6 @@ export function MessageAnalyzer() {
           {error}
         </p>
       ) : null}
-      {result ? <AnalysisResult result={result} /> : null}
     </form>
   );
 }

@@ -9,11 +9,11 @@ todos:
     content: "M1 (done): Gemini 2.5 Flash message analyzer. A suspicious message returned high risk and an ordinary message returned low risk."
     status: completed
   - id: m2
-    content: "M2: Muzammal wires VirusTotal v3 plus a Gemini explanation. Hasnain builds the URL form and styles it. Prove one live VirusTotal report and one Gemini explanation for the same link."
-    status: in_progress
+    content: "M2 (done): VirusTotal v3 plus a Gemini explanation. One live link returned engine counts and an explanation."
+    status: completed
   - id: m3
-    content: "M3: Hasnain builds the results UI (risk, evidence, explanation, safe next steps) if M1 and M2 do not already show those clearly. Muzammal keeps the risk payload stable."
-    status: pending
+    content: "M3 (done): One result card for a message scan and a link scan shows risk, evidence, explanation, and safe next steps. API payloads are unchanged."
+    status: completed
   - id: m4
     content: "M4: Only if M1–M3 work. Muzammal wires gemini-2.5-flash vision. Hasnain builds the screenshot upload UI."
     status: pending
@@ -72,7 +72,7 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 ## M2 — URL scanner
 
-**Goal.** Submit a URL. VirusTotal v3 returns reputation, and Gemini explains that result in plain language.
+**Goal.** Submit a URL. VirusTotal v3 returns reputation, and Gemini explains that result in plain language. This milestone is done. One live link returned VirusTotal engine counts and a Gemini explanation.
 
 **Who.**
 
@@ -90,7 +90,7 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 ## M3 — Results page
 
-**Goal.** If message and URL results are not already easy to judge, put them on one results view: risk, evidence, explanation, and safe next steps.
+**Goal.** Message and URL results share one result card: risk, evidence, explanation, and safe next steps.
 
 **Who.**
 

@@ -1,5 +1,4 @@
-import { MessageAnalyzer } from "@/components/message-analyzer";
-import { UrlScanner } from "@/components/url-scanner";
+import { ScanDesk } from "@/components/scan-desk";
 
 export default function Home() {
   return (
@@ -10,12 +9,12 @@ export default function Home() {
           Detect the threat. Understand the risk. Stay protected.
         </p>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          Paste a message, or check one link. The link check asks VirusTotal
-          and does not open the link.
+          Paste a message or check one link. The result shows the risk, the
+          evidence, the explanation, and safe next steps. The link check does
+          not open the link.
         </p>
       </header>
-      <MessageAnalyzer />
-      <UrlScanner />
+      <ScanDesk />
     </main>
   );
 }

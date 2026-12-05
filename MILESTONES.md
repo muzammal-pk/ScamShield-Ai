@@ -47,7 +47,7 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 ## M2 — URL scanner
 
-**Goal.** Submit a URL. VirusTotal v3 returns reputation, and Gemini explains that result in plain language.
+**Goal.** Submit a URL. VirusTotal v3 returns reputation, and Gemini explains that result in plain language. This milestone is done. One live link returned VirusTotal engine counts and a Gemini explanation.
 
 **Who.**
 
@@ -65,7 +65,7 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 ## M3 — Results page
 
-**Goal.** If message and URL results are not already easy to judge, put them on one results view: risk, evidence, explanation, and safe next steps.
+**Goal.** Message and URL results share one result card: risk, evidence, explanation, and safe next steps.
 
 **Who.**
 
