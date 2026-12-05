@@ -75,3 +75,17 @@ export function parseAnalysis(raw: unknown): MessageAnalysis | null {
     nextSteps,
   };
 }
+
+export function isMessageAnalysis(value: unknown): value is MessageAnalysis {
+  if (value === null || typeof value !== "object") {
+    return false;
+  }
+  const result = value as MessageAnalysis;
+  return (
+    (result.riskLevel === "low" ||
+      result.riskLevel === "medium" ||
+      result.riskLevel === "high") &&
+    typeof result.why === "string" &&
+    Array.isArray(result.nextSteps)
+  );
+}
