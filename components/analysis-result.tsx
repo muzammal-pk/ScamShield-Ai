@@ -1,4 +1,5 @@
 import type { MessageAnalysis, RiskLevel } from "@/lib/message-analysis";
+import type { UrlReputation } from "@/lib/url-input";
 
 const RISK_LABEL: Record<RiskLevel, string> = {
   low: "Low risk",
@@ -12,25 +13,68 @@ const RISK_STYLE: Record<RiskLevel, string> = {
   high: "border-red-600 text-red-800 dark:text-red-300",
 };
 
-export function AnalysisResult({ result }: { result: MessageAnalysis }) {
+export type ScanResult =
+  | {
+      kind: "message";
+      message: string;
+      analysis: MessageAnalysis;
+    }
+  | {
+      kind: "link";
+      url: string;
+      evidence: UrlReputation;
+      analysis: MessageAnalysis;
+    };
+
+export function AnalysisResult({ scan }: { scan: ScanResult }) {
+  const { analysis } = scan;
+
   return (
-    <section aria-live="polite" className="flex flex-col gap-3">
-      <p
-        className={`w-fit rounded-full border px-3 py-1 text-sm font-medium ${RISK_STYLE[result.riskLevel]}`}
-      >
-        {RISK_LABEL[result.riskLevel]}
-      </p>
-      <div>
-        <h2 className="text-sm font-medium">Why</h2>
-        <p className="mt-1 text-base leading-7">{result.why}</p>
+    <section
+      id="scan-result"
+      aria-labelledby="scan-result-title"
+      className="flex flex-col gap-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800"
+    >
+      <h2 id="scan-result-title" className="text-lg font-semibold">
+        Result
+      </h2>
+      <div className="flex flex-col gap-2">
+        <h3 className="text-sm font-medium">Risk</h3>
+        <p
+          className={`w-fit rounded-full border px-3 py-1 text-sm font-medium ${RISK_STYLE[analysis.riskLevel]}`}
+        >
+          {RISK_LABEL[analysis.riskLevel]}
+        </p>
       </div>
-      <div>
-        <h2 className="text-sm font-medium">Next steps</h2>
-        <ul className="mt-1 list-disc space-y-1 pl-5 text-base leading-7">
-          {result.nextSteps.map((step) => (
+      <div className="flex flex-col gap-2">
+        <h3 className="text-sm font-medium">Evidence</h3>
+        {scan.kind === "message" ? (
+          <p className="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-lg bg-zinc-50 px-3 py-2 text-sm leading-6 text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+            {scan.message}
+          </p>
+        ) : (
+          <div className="flex flex-col gap-2 text-sm leading-6 text-zinc-800 dark:text-zinc-200">
+            <p className="break-all">{scan.url}</p>
+            <p>
+              VirusTotal engines: {scan.evidence.malicious} malicious,{" "}
+              {scan.evidence.suspicious} suspicious, {scan.evidence.harmless}{" "}
+              harmless, {scan.evidence.undetected} undetected.
+              {scan.evidence.pending ? " This scan is still running." : ""}
+            </p>
+          </div>
+        )}
+      </div>
+      <div className="flex flex-col gap-2">
+        <h3 className="text-sm font-medium">Explanation</h3>
+        <p className="text-base leading-7">{analysis.why}</p>
+      </div>
+      <div className="flex flex-col gap-2">
+        <h3 className="text-sm font-medium">Safe next steps</h3>
+        <ol className="list-decimal space-y-1 pl-5 text-base leading-7">
+          {analysis.nextSteps.map((step) => (
             <li key={step}>{step}</li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

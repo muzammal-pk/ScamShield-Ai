@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ScamShield AI",
   description:
-    "Paste a message and get a risk level, why it looks risky, and what to do next.",
+    "Paste a message or check one link. See the risk, the evidence, the explanation, and safe next steps.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

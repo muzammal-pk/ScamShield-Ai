@@ -50,8 +50,9 @@ npm run dev
 
 Put `GEMINI_API_KEY` and `VIRUSTOTAL_API_KEY` in `.env.local`, then restart the dev server.
 
-- Paste a message to get a Gemini risk level, why, and next steps.
-- Paste one link to get VirusTotal engine counts plus a Gemini explanation. The app does not open the link.
+- Paste a message or one link.
+- The result card shows the risk, the evidence, the explanation, and safe next steps.
+- The link check uses VirusTotal and does not open the link.
 
 ## Secrets
 

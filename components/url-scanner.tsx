@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AnalysisResult } from "@/components/analysis-result";
 import { useCheckSubmit } from "@/components/use-check-submit";
 import { isMessageAnalysis, type MessageAnalysis } from "@/lib/message-analysis";
-import type { UrlReputation } from "@/lib/url-check";
+import type { UrlReputation } from "@/lib/url-input";
 
 type UrlResult = MessageAnalysis & {
   url: string;
@@ -23,18 +22,36 @@ function isUrlResult(value: unknown): value is UrlResult {
   );
 }
 
-export function UrlScanner() {
+export function UrlScanner({
+  clearSignal,
+  onStart,
+  onChecked,
+}: {
+  clearSignal: number;
+  onStart: () => void;
+  onChecked: (
+    url: string,
+    evidence: UrlReputation,
+    analysis: MessageAnalysis,
+  ) => void;
+}) {
   const [url, setUrl] = useState("");
-  const { result, error, pending, onSubmit } = useCheckSubmit({
+  const { error, pending, onSubmit } = useCheckSubmit({
     path: "/api/analyze-url",
     body: { url },
     failed: "The link check failed.",
     unreachable: "Could not reach the link check.",
     unexpected: "The link check returned an unexpected result.",
     accept: isUrlResult,
+    clearSignal,
+    onStart,
+    onAccepted: (result) =>
+      onChecked(result.url, result.evidence, {
+        riskLevel: result.riskLevel,
+        why: result.why,
+        nextSteps: result.nextSteps,
+      }),
   });
-
-  const evidence = result?.evidence;
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
@@ -67,15 +84,6 @@ export function UrlScanner() {
           {error}
         </p>
       ) : null}
-      {evidence ? (
-        <p className="text-sm leading-6 text-zinc-700 dark:text-zinc-300">
-          VirusTotal engines: {evidence.malicious} malicious,{" "}
-          {evidence.suspicious} suspicious, {evidence.harmless} harmless,{" "}
-          {evidence.undetected} undetected.
-          {evidence.pending ? " This scan is still running." : ""}
-        </p>
-      ) : null}
-      {result ? <AnalysisResult result={result} /> : null}
     </form>
   );
 }
