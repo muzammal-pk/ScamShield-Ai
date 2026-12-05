@@ -1,16 +1,22 @@
 # ScamShield AI milestones
 
-Vibe-code plan for a solo MLH hackathon build. One milestone at a time. Each one is small enough to finish and demo before the next starts.
+Vibe-code plan for a two-person MLH hackathon build. One milestone at a time. Each one is small enough to finish and demo before the next starts.
 
 Do not scaffold the whole app up front. Build the slice in front of you until it returns a real result, show that result, then move on.
 
 - Model: `gemini-2.5-flash` (text now, vision in M4 if you get there).
 - Keys: `.env.local` only. Never commit them.
-- Who: Muzammal Ali, mostly solo. Do not wait on a teammate.
+- **Hasnain Asif** — frontend: landing page, message form, URL form, results UI, styling, and responsiveness.
+- **Muzammal Ali** — backend and tool integration: Gemini, VirusTotal, API routes, risk logic, and deployment.
 
 ## M0 — Repo and this plan
 
-**Goal.** The repo explains what ScamShield AI is, what to build today, and what to ignore. No application code yet.
+**Goal.** The repo explains what ScamShield AI is, what to build today, and what to ignore. No application code yet. This milestone is done.
+
+**Who.**
+
+- **Muzammal Ali:** README, `.gitignore`, and this plan on `main`. Done.
+- **Hasnain Asif:** no UI in this milestone.
 
 **Done when.**
 
@@ -23,20 +29,30 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 ## M1 — Message analyzer only
 
-**Goal.** Paste a message. Gemini 2.5 Flash returns a risk level, why, and next steps. Prove a real Gemini result before any polish.
+**Goal.** Paste a message. Gemini 2.5 Flash returns a risk level, why, and next steps. This is Muzammal's Gemini API plus a rough screen Hasnain can style. Prove a real Gemini result on that screen.
+
+**Who.**
+
+- **Muzammal Ali:** the API route, the `gemini-2.5-flash` call, and the risk logic (risk level, why, next steps). Prove a live result for one suspicious message and one benign message.
+- **Hasnain Asif:** the rough message form that submits text and shows those three fields. He can style it. A landing page can start here and does not have to be finished for M1 to count.
 
 **Done when.**
 
 - One small Next.js App Router screen accepts pasted text and sends it to `gemini-2.5-flash`.
 - A suspicious message and a benign message each return a live result: risk level, why, and what to do next.
 - You have seen the real model output, not a mock or a hard-coded sample.
-- The screen can look rough. Readable beats pretty.
+- The screen can still look rough.
 
-**Not in this milestone.** URL input, VirusTotal, screenshot upload, a designed results page, scan history, Urdu, auth, and visual polish.
+**Not in this milestone.** URL input, VirusTotal, screenshot upload, a designed results page, scan history, Urdu, and auth.
 
 ## M2 — URL scanner
 
 **Goal.** Submit a URL. VirusTotal v3 returns reputation, and Gemini explains that result in plain language.
+
+**Who.**
+
+- **Muzammal Ali:** the VirusTotal v3 call, the API route, and the Gemini explanation of that reputation, using the same risk shape as M1.
+- **Hasnain Asif:** the URL form, the on-screen result, and styling and responsiveness for that form.
 
 **Done when.**
 
@@ -51,16 +67,26 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 
 **Goal.** If message and URL results are not already easy to judge, put them on one results view: risk, evidence, explanation, and safe next steps.
 
+**Who.**
+
+- **Muzammal Ali:** the risk payload those four fields come from. Leave the API alone if M1 and M2 already return them.
+- **Hasnain Asif:** the results UI, including styling and responsiveness. Skip the redesign if M1 and M2 already show those four things clearly.
+
 **Done when.** Either:
 
 - a message scan and a URL scan both land on one view that shows risk level, the evidence behind it, a plain-language explanation, and safe next steps, or
 - you skip the redesign because M1 and M2 already show those four things clearly, and you write that down.
 
-**Not in this milestone.** A new analyzer, screenshot upload, scan history, Urdu, charts, and a marketing homepage.
+**Not in this milestone.** A new analyzer, screenshot upload, scan history, Urdu, and charts.
 
 ## M4 — Screenshot analyzer
 
 **Goal.** Only if M1–M3 work. A judge uploads or pastes one scam screenshot and gets the same kind of result as a pasted message.
+
+**Who.**
+
+- **Muzammal Ali:** the `gemini-2.5-flash` vision call and the same risk logic (risk level, why, next steps).
+- **Hasnain Asif:** the screenshot upload or paste UI, the result display, and styling and responsiveness for that screen.
 
 **Done when.**
 
@@ -73,6 +99,11 @@ Do not scaffold the whole app up front. Build the slice in front of you until it
 ## M5 — Scan history and Urdu
 
 **Goal.** Only if the core demo is early. Save scans in Supabase, and add Urdu, after message + URL (and the results view, if you needed it) already demo cleanly.
+
+**Who.**
+
+- **Muzammal Ali:** Supabase storage, loading a saved scan, Urdu in the model response, and deployment of that slice.
+- **Hasnain Asif:** the history UI and a layout that stays readable in Urdu.
 
 **Done when.**
 

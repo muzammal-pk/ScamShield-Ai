@@ -4,17 +4,22 @@
 
 Explainable multimodal scam and phishing demo for an MLH hackathon. Judges try it live.
 
-Muzammal Ali is building this mostly solo. Finish one milestone, demo it, then start the next. The full order is in [MILESTONES.md](MILESTONES.md).
+Hasnain Asif and Muzammal Ali are building this together. Finish one milestone, demo it, then start the next. The full order is in [MILESTONES.md](MILESTONES.md).
+
+## Team
+
+- **Hasnain Asif** — frontend: landing page, message form, URL form, results UI, styling, and responsiveness.
+- **Muzammal Ali** — backend and tool integration: Gemini, VirusTotal, API routes, risk logic, and deployment.
 
 ## Today's MVP
 
-1. **Message analyzer.** Paste a message. Gemini 2.5 Flash returns a risk level, why it looks risky, and what to do next.
-2. **URL scanner.** Check a link with VirusTotal v3, then have Gemini explain the reputation in plain language.
-3. **Results page.** Show risk level, evidence, explanation, and safe next steps in one place.
-4. **Screenshot analyzer.** Only after the first three work.
-5. **Scan history (Supabase) and Urdu.** Only if the core demo is already early.
+1. **Message analyzer.** Muzammal wires the Gemini 2.5 Flash API (risk level, why, next steps). Hasnain builds a rough message screen he can style.
+2. **URL scanner.** Muzammal wires VirusTotal v3 and a plain-language Gemini explanation. Hasnain builds the URL form.
+3. **Results page.** Hasnain builds the results UI. Muzammal keeps the risk payload (evidence, explanation, safe next steps) ready for that screen.
+4. **Screenshot analyzer.** Only after the first three work. Muzammal wires Gemini vision. Hasnain builds the upload UI.
+5. **Scan history (Supabase) and Urdu.** Only if the core demo is already early. Muzammal owns storage and Urdu responses. Hasnain owns the history UI.
 
-Prove a real Gemini or VirusTotal result before any visual polish.
+Prove a real Gemini or VirusTotal result on the current slice. Hasnain styles that slice's screen in the same milestone.
 
 ## Out of scope
 
