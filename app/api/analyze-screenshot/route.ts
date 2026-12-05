@@ -1,5 +1,6 @@
 import { analysisFailureResponse } from "@/lib/analysis-error";
 import { analyzeScreenshot } from "@/lib/gemini-message";
+import { readReplyLanguage } from "@/lib/reply-language";
 import { readScreenshot } from "@/lib/screenshot-input";
 
 export async function POST(request: Request) {
@@ -24,7 +25,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const analysis = await analyzeScreenshot(input.mimeType, input.base64);
+    const analysis = await analyzeScreenshot(
+      input.mimeType,
+      input.base64,
+      readReplyLanguage(form.get("language")),
+    );
     return Response.json(analysis);
   } catch (error) {
     return analysisFailureResponse(

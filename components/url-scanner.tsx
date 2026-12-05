@@ -4,6 +4,7 @@ import { useState } from "react";
 import { buttonClass, errorClass, fieldClass } from "@/components/check-styles";
 import { useCheckSubmit } from "@/components/use-check-submit";
 import { isMessageAnalysis, type MessageAnalysis } from "@/lib/message-analysis";
+import type { ReplyLanguage } from "@/lib/reply-language";
 import type { UrlReputation } from "@/lib/url-input";
 
 type UrlResult = MessageAnalysis & {
@@ -24,10 +25,12 @@ function isUrlResult(value: unknown): value is UrlResult {
 }
 
 export function UrlScanner({
+  language,
   clearSignal,
   onStart,
   onChecked,
 }: {
+  language: ReplyLanguage;
   clearSignal: number;
   onStart: () => void;
   onChecked: (
@@ -39,7 +42,7 @@ export function UrlScanner({
   const [url, setUrl] = useState("");
   const { error, pending, onSubmit } = useCheckSubmit({
     path: "/api/analyze-url",
-    body: { url },
+    body: { url, language },
     failed: "The link check failed.",
     unreachable: "Could not reach the link check.",
     unexpected: "The link check returned an unexpected result.",

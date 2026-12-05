@@ -7,12 +7,15 @@ import {
   isMessageAnalysis,
   type MessageAnalysis,
 } from "@/lib/message-analysis";
+import type { ReplyLanguage } from "@/lib/reply-language";
 
 export function ScreenshotAnalyzer({
+  language,
   clearSignal,
   onStart,
   onChecked,
 }: {
+  language: ReplyLanguage;
   clearSignal: number;
   onStart: () => void;
   onChecked: (
@@ -29,6 +32,7 @@ export function ScreenshotAnalyzer({
       if (file) {
         body.set("image", file);
       }
+      body.set("language", language);
       return body;
     },
     failed: "The screenshot check failed.",

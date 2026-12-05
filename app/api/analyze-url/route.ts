@@ -1,5 +1,6 @@
 import { analysisFailureResponse } from "@/lib/analysis-error";
 import { explainUrlReputation } from "@/lib/gemini-message";
+import { readReplyLanguage } from "@/lib/reply-language";
 import { lookupUrl, readUrl } from "@/lib/url-check";
 
 export async function POST(request: Request) {
@@ -20,7 +21,11 @@ export async function POST(request: Request) {
 
   try {
     const reputation = await lookupUrl(input.url);
-    const analysis = await explainUrlReputation(input.url, reputation);
+    const analysis = await explainUrlReputation(
+      input.url,
+      reputation,
+      readReplyLanguage(body),
+    );
     return Response.json({
       url: input.url,
       evidence: reputation,
