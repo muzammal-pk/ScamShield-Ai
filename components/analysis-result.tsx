@@ -39,7 +39,7 @@ export function AnalysisResult({ scan }: { scan: ScanResult }) {
     <section
       id="scan-result"
       aria-labelledby="scan-result-title"
-      className="flex flex-col gap-5 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+      className="flex h-full flex-col gap-5 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
     >
       <h2 id="scan-result-title" className="text-lg font-semibold">
         Result

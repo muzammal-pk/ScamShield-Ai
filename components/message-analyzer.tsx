@@ -45,7 +45,7 @@ export function MessageAnalyzer({
           required
           placeholder="Paste the text you received..."
           aria-invalid={error ? true : undefined}
-          className={`${fieldClass} min-h-40 py-3`}
+          className={`${fieldClass} min-h-64 py-3`}
         />
       </div>
       <button
