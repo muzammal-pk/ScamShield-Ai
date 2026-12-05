@@ -40,6 +40,18 @@ Auth, a browser extension, live WhatsApp, a charts dashboard, and production-gra
 - VirusTotal v3
 - Vercel
 
+## Run the message analyzer
+
+M1 is a paste-a-message screen plus one Gemini route. It does not scan URLs or screenshots.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Put `GEMINI_API_KEY` in `.env.local`, then restart the dev server. Open the app, paste one suspicious message and one ordinary message, and read the risk level, why, and next steps.
+
 ## Secrets
 
 API keys live in `.env.local` only. Never commit them, and never paste them into chat.
